@@ -37,7 +37,7 @@
         <a href="#booking" class="btn-secondary">Demander un Casting</a>
       </div>
     </div>
-    <div class="hero-visual">
+    <div class="hero-visual" title="Cliquer pour rejouer l'animation">
       <img src="images/img_14.jpeg" alt="Théo Tok — Création Métallique Avant-Garde" />
       <div class="hero-caption">Avant-Garde • Armure Recyclée</div>
     </div>
@@ -284,6 +284,19 @@
         );
 
         window.location.href = `mailto:theodoretokpanou@gmail.com?subject=${sujet}&body=${corps}`;
+      });
+    }
+
+    // Rejouer la goutte d'eau et l'apparition en cascade des écritures au clic sur la photo
+    const heroSection = document.querySelector('.hero');
+    const heroVisual = document.querySelector('.hero-visual');
+    if (heroSection && heroVisual) {
+      heroVisual.addEventListener('click', () => {
+        heroVisual.classList.add('is-replaying');
+        heroSection.classList.add('is-replaying-text');
+        void heroVisual.offsetWidth;
+        heroVisual.classList.remove('is-replaying');
+        heroSection.classList.remove('is-replaying-text');
       });
     }
 

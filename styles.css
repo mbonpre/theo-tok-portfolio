@@ -330,6 +330,58 @@ nav {
   }
 }
 
+/* Apparition séquentielle des écritures après l'animation de la goutte */
+@keyframes textStaggerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-badge,
+.hero h1,
+.hero p,
+.hero-actions,
+.hero-caption {
+  opacity: 0;
+  animation: textStaggerReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-badge {
+  animation-delay: 1.75s;
+}
+
+.hero h1 {
+  animation-delay: 1.95s;
+}
+
+.hero p {
+  animation-delay: 2.18s;
+}
+
+.hero-actions {
+  animation-delay: 2.38s;
+}
+
+.hero-caption {
+  animation-delay: 2.55s;
+}
+
+.hero.is-replaying-text .hero-badge,
+.hero.is-replaying-text .hero h1,
+.hero.is-replaying-text .hero p,
+.hero.is-replaying-text .hero-actions,
+.hero.is-replaying-text .hero-caption {
+  animation: none !important;
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-visual::before,
   .hero-visual::after {
@@ -339,6 +391,16 @@ nav {
     clip-path: none;
     transform: none;
     filter: contrast(1.04) saturate(0.96);
+    animation: none;
+  }
+  .hero-badge,
+  .hero h1,
+  .hero p,
+  .hero-actions,
+  .hero-caption {
+    opacity: 1;
+    transform: none;
+    filter: none;
     animation: none;
   }
 }
