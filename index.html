@@ -92,6 +92,10 @@
       <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_20.jpeg" loading="lazy" alt="Tropical Acoustic"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Tropical Acoustic</span></div></div>
       <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_22.jpeg" loading="lazy" alt="Allure de Rue"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Allure de Rue</span></div></div>
     </div>
+
+    <div class="mobile-book-toggle-wrap" id="mobile-book-toggle-wrap">
+      <button type="button" class="mobile-book-toggle-btn" id="mobile-book-toggle">Voir tout le book</button>
+    </div>
   </section>
 
   <section id="mensurations" class="stats-section">
@@ -173,7 +177,42 @@
       commercial: "Commercial & Pub"
     };
 
+    const MOBILE_PREVIEW_LIMIT = 8;
     const galleryEl = document.getElementById('gallery');
+    const toggleBtn = document.getElementById('mobile-book-toggle');
+    const toggleWrap = document.getElementById('mobile-book-toggle-wrap');
+
+    function syncMobilePreview() {
+      const items = Array.from(document.querySelectorAll('.gallery-item'));
+      const visibleItems = items.filter(item => item.style.display !== 'none');
+      const isExpanded = galleryEl.classList.contains('is-expanded');
+
+      items.forEach(item => item.classList.remove('mobile-overflow'));
+
+      if (visibleItems.length > MOBILE_PREVIEW_LIMIT) {
+        visibleItems.slice(MOBILE_PREVIEW_LIMIT).forEach(item => {
+          item.classList.add('mobile-overflow');
+        });
+        if (toggleWrap) toggleWrap.style.display = '';
+        if (toggleBtn) {
+          toggleBtn.textContent = isExpanded
+            ? 'Réduire la sélection'
+            : `Voir tout le book (${visibleItems.length} visuels)`;
+        }
+      } else if (toggleWrap) {
+        toggleWrap.style.display = 'none';
+      }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const expanded = galleryEl.classList.toggle('is-expanded');
+        syncMobilePreview();
+        if (!expanded) {
+          document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
 
     function createGalleryItem(photo) {
       const div = document.createElement('div');
@@ -213,6 +252,24 @@
         if (e.key === 'ArrowLeft') openLb((currentIdx - 1 + imgElements.length) % imgElements.length);
         if (e.key === 'ArrowRight') openLb((currentIdx + 1) % imgElements.length);
       };
+
+      // Swipe tactile gauche / droite sur mobile et tablette
+      let touchStartX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      lightbox.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].clientX;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          if (deltaX < 0) {
+            openLb((currentIdx + 1) % imgElements.length);
+          } else {
+            openLb((currentIdx - 1 + imgElements.length) % imgElements.length);
+          }
+        }
+      }, { passive: true });
     }
 
     function bindFilters() {
@@ -225,6 +282,7 @@
           document.querySelectorAll('.gallery-item').forEach(item => {
             item.style.display = (filter === 'all' || item.dataset.cat === filter) ? 'block' : 'none';
           });
+          syncMobilePreview();
         };
       });
     }
@@ -245,6 +303,7 @@
           });
           bindLightbox();
           bindFilters();
+          syncMobilePreview();
         }
       } catch (err) {
         console.warn("Chargement de la collection :", err.message);
@@ -321,6 +380,7 @@
 
     bindFilters();
     bindLightbox();
+    syncMobilePreview();
     loadDynamicPhotos();
   </script>
 </body>
