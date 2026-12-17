@@ -214,6 +214,23 @@ nav {
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg-card);
+  cursor: pointer;
+}
+
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  animation: dropRipple 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
 }
 
 .hero-visual img {
@@ -221,12 +238,64 @@ nav {
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
+  clip-path: circle(0% at 50% 50%);
+  transform: scale(1.08);
+  animation: dropSplashReveal 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+}
+
+.hero-visual.replay::after {
+  animation: none;
+}
+
+.hero-visual.replay img {
+  animation: none;
+}
+
+@keyframes dropSplashReveal {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(1.08);
+  }
+  25% {
+    clip-path: circle(14% at 50% 50%);
+    transform: scale(1.05);
+  }
+  100% {
+    clip-path: circle(150% at 50% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes dropRipple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.25);
+  }
+  65% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(9.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual::after {
+    display: none;
+  }
+  .hero-visual img {
+    clip-path: none;
+    transform: none;
+    animation: none;
+  }
 }
 
 .hero-caption {
   position: absolute;
   bottom: 1.5rem;
   left: 1.5rem;
+  z-index: 3;
   background: rgba(10, 10, 10, 0.82);
   backdrop-filter: blur(6px);
   padding: 0.6rem 1rem;
