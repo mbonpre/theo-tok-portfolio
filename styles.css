@@ -46,7 +46,7 @@ nav {
   justify-content: space-between;
   align-items: center;
   padding: 1.4rem 5%;
-  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.92), rgba(10, 10, 10, 0.45));
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.94), rgba(10, 10, 10, 0.55));
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -78,7 +78,7 @@ nav {
   font-size: 0.76rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  transition: color 0.3s;
+  transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
@@ -93,7 +93,7 @@ nav {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
 .btn-ghost:hover {
@@ -109,7 +109,7 @@ nav {
   font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
 .btn-nav:hover {
@@ -182,12 +182,13 @@ nav {
   font-weight: 500;
   border: none;
   cursor: pointer;
-  transition: transform 0.3s, background 0.3s;
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
   display: inline-block;
 }
 
 .btn-primary:hover {
   background: var(--accent);
+  color: var(--bg);
   transform: translateY(-2px);
 }
 
@@ -199,7 +200,7 @@ nav {
   font-size: 0.78rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
   display: inline-block;
 }
 
@@ -212,6 +213,7 @@ nav {
   height: 78vh;
   overflow: hidden;
   border: 1px solid var(--border);
+  background: var(--bg-card);
 }
 
 .hero-visual img {
@@ -225,7 +227,7 @@ nav {
   position: absolute;
   bottom: 1.5rem;
   left: 1.5rem;
-  background: rgba(10, 10, 10, 0.78);
+  background: rgba(10, 10, 10, 0.82);
   backdrop-filter: blur(6px);
   padding: 0.6rem 1rem;
   font-size: 0.7rem;
@@ -253,6 +255,12 @@ section {
 .section-header h2 {
   font-size: clamp(2.4rem, 4.5vw, 3.8rem);
   line-height: 1;
+}
+
+.section-header h2 em,
+.stats-header h2 em {
+  font-style: italic;
+  color: var(--accent);
 }
 
 .section-sub {
@@ -289,7 +297,7 @@ section {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.3s;
+  transition: all 0.3s ease;
 }
 
 .filter-btn:hover,
@@ -322,7 +330,7 @@ section {
 .gallery-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 10, 10, 0.88) 0%, transparent 55%);
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 58%);
   opacity: 0;
   transition: opacity 0.35s ease;
   display: flex;
@@ -365,9 +373,15 @@ section {
   gap: 1rem;
 }
 
+.stats-header h2 {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  line-height: 1;
+}
+
 .unit-toggle {
   display: flex;
   border: 1px solid var(--border);
+  background: var(--bg-elevated);
 }
 
 .unit-toggle button {
@@ -378,6 +392,7 @@ section {
   font-size: 0.72rem;
   letter-spacing: 0.15em;
   cursor: pointer;
+  transition: all 0.25s ease;
 }
 
 .unit-toggle button.active {
@@ -420,6 +435,7 @@ section {
 
 .contact-info h3 {
   font-size: 2.2rem;
+  line-height: 1.15;
   margin-bottom: 1rem;
 }
 
@@ -429,6 +445,13 @@ section {
   font-size: 0.95rem;
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
 .whatsapp-btn {
   display: inline-flex;
   align-items: center;
@@ -436,40 +459,98 @@ section {
   background: #25D366;
   color: #0A0A0A;
   font-weight: 600;
-  padding: 1rem 2rem;
+  padding: 0.95rem 1.8rem;
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  transition: transform 0.3s;
+  transition: transform 0.3s ease, filter 0.3s ease;
 }
 
 .whatsapp-btn:hover {
   transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+.email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  padding: 0.95rem 1.8rem;
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.email-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.contact-email-note {
+  margin-top: 1.25rem;
+  margin-bottom: 0 !important;
+  font-size: 0.85rem !important;
+  color: var(--text-muted);
+}
+
+.contact-email-note a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding-bottom: 0.1rem;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.contact-email-note a:hover {
+  color: var(--text);
+  border-color: var(--text);
 }
 
 form {
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 2rem;
 }
 
 input,
 textarea,
 select {
-  background: transparent;
+  background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
-  padding: 1rem;
+  padding: 0.95rem 1rem;
   font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
   outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+select option {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
   border-color: var(--accent);
+  background: var(--bg-elevated);
 }
 
 footer {
@@ -514,6 +595,11 @@ footer {
   cursor: pointer;
   background: none;
   border: none;
+  transition: color 0.25s ease;
+}
+
+.lightbox-close:hover {
+  color: var(--accent);
 }
 
 .lightbox-nav {
@@ -530,6 +616,12 @@ footer {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.lightbox-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .lightbox-prev {
@@ -553,6 +645,7 @@ footer {
   }
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
   .nav-links {
     display: none;
@@ -562,5 +655,16 @@ footer {
 @media (max-width: 600px) {
   .gallery-grid {
     column-count: 1;
+  }
+  form {
+    padding: 1.4rem;
+  }
+  .nav-right {
+    gap: 0.75rem;
+  }
+  .btn-ghost,
+  .btn-nav {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.68rem;
   }
 }

@@ -128,21 +128,29 @@
       <div class="contact-info">
         <h3>Collaborons sur votre prochain projet.</h3>
         <p>Campagnes publicitaires, lookbooks de créateurs, performances artistiques, clips ou shooting commerciaux.</p>
-        <a class="whatsapp-btn" id="wa-link" href="https://wa.me/2290146059240?text=Bonjour%20Th%C3%A9o%20Tok%2C%20je%20vous%20contacte%20suite%20%C3%A0%20la%20visite%20de%20votre%20portfolio%20pour%20un%20projet." target="_blank">
-          Contacter sur WhatsApp
-        </a>
+        <div class="contact-actions">
+          <a class="whatsapp-btn" id="wa-link" href="https://wa.me/2290146059240?text=Bonjour%20Th%C3%A9o%20Tok%2C%20je%20vous%20contacte%20suite%20%C3%A0%20la%20visite%20de%20votre%20portfolio%20pour%20un%20projet." target="_blank">
+            Contacter sur WhatsApp
+          </a>
+          <a class="email-btn" href="mailto:theodoretokpanou@gmail.com?subject=Demande%20de%20Booking%20%E2%80%94%20Th%C3%A9o%20Tok">
+            Envoyer un email
+          </a>
+        </div>
+        <p class="contact-email-note">
+          Email direct : <a href="mailto:theodoretokpanou@gmail.com">theodoretokpanou@gmail.com</a>
+        </p>
       </div>
-      <form onsubmit="event.preventDefault(); alert('Demande envoyée !');">
-        <input type="text" placeholder="Votre nom / Marque / Agence" required />
-        <input type="email" placeholder="Votre email professionnel" required />
-        <select>
-          <option>Type de projet : Campagne Publicitaire / Commercial</option>
-          <option>Art & Création Moderne / Éditorial</option>
-          <option>Défilé / Lookbook</option>
-          <option>Autre collaboration</option>
+      <form id="booking-form">
+        <input type="text" id="booking-name" placeholder="Votre nom / Marque / Agence" required />
+        <input type="email" id="booking-email" placeholder="Votre email professionnel" required />
+        <select id="booking-type">
+          <option value="Campagne Publicitaire / Commercial">Type de projet : Campagne Publicitaire / Commercial</option>
+          <option value="Art & Création Moderne / Éditorial">Art & Création Moderne / Éditorial</option>
+          <option value="Défilé / Lookbook">Défilé / Lookbook</option>
+          <option value="Autre collaboration">Autre collaboration</option>
         </select>
-        <textarea rows="4" placeholder="Décrivez brièvement le projet, les dates et le lieu..."></textarea>
-        <button type="submit" class="btn-primary">Envoyer la demande</button>
+        <textarea id="booking-message" rows="4" placeholder="Décrivez brièvement le projet, les dates et le lieu..."></textarea>
+        <button type="submit" class="btn-primary">Envoyer par email</button>
       </form>
     </div>
   </section>
@@ -255,6 +263,29 @@
       btnUs.classList.add('active'); btnCm.classList.remove('active');
       statValues.forEach(el => el.textContent = el.dataset.us);
     });
+
+    // Email booking submission
+    const bookingForm = document.getElementById('booking-form');
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nom = document.getElementById('booking-name').value.trim();
+        const emailClient = document.getElementById('booking-email').value.trim();
+        const typeProjet = document.getElementById('booking-type').value;
+        const details = document.getElementById('booking-message').value.trim();
+
+        const sujet = encodeURIComponent(`Booking / Collaboration — ${typeProjet} (${nom})`);
+        const corps = encodeURIComponent(
+          `Bonjour Théo Tok,\n\n` +
+          `Nom / Agence : ${nom}\n` +
+          `Email de contact : ${emailClient}\n` +
+          `Type de projet : ${typeProjet}\n\n` +
+          `Détails du projet :\n${details || 'Non précisés'}`
+        );
+
+        window.location.href = `mailto:theodoretokpanou@gmail.com?subject=${sujet}&body=${corps}`;
+      });
+    }
 
     bindFilters();
     bindLightbox();
