@@ -28,6 +28,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Barre fine de progression dorée en haut de l'écran */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.4), var(--accent));
+  z-index: 60;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 h1, h2, h3, .serif {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
@@ -50,10 +63,17 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.15rem 5%;
-  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.68));
+  padding: 1.25rem 5%;
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0.94), rgba(10, 10, 10, 0.55));
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: padding 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+nav.is-scrolled {
+  padding: 0.9rem 5%;
+  background: rgba(10, 10, 10, 0.92);
+  border-bottom-color: rgba(245, 242, 235, 0.1);
 }
 
 .logo {
@@ -81,7 +101,7 @@ nav {
 .nav-links a {
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   transition: color 0.3s ease;
@@ -123,6 +143,18 @@ nav {
 .btn-nav:hover {
   background: var(--text);
   color: var(--bg);
+}
+
+/* Révélation douce au défilement */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Hero */
@@ -229,7 +261,8 @@ nav {
 }
 
 .btn-secondary:hover {
-  border-color: var(--text);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Hero Visual + Animation Goutte d'Eau Réaliste */
@@ -297,76 +330,30 @@ nav {
 }
 
 @keyframes waterDropFall {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -280px) scale(0.75, 1.35);
-  }
-  25% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-    transform: translate(-50%, -4px) scale(0.92, 1.18);
-  }
-  95% {
-    opacity: 0.9;
-    transform: translate(-50%, 2px) scale(1.55, 0.55);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, 2px) scale(2.1, 0.25);
-  }
+  0% { opacity: 0; transform: translate(-50%, -280px) scale(0.75, 1.35); }
+  25% { opacity: 1; }
+  82% { opacity: 1; transform: translate(-50%, -4px) scale(0.92, 1.18); }
+  95% { opacity: 0.9; transform: translate(-50%, 2px) scale(1.55, 0.55); }
+  100% { opacity: 0; transform: translate(-50%, 2px) scale(2.1, 0.25); }
 }
 
 @keyframes waterWaveExpand {
-  0% {
-    opacity: 0.95;
-    transform: translate(-50%, -50%) scale(0.15);
-  }
-  45% {
-    opacity: 0.55;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(16);
-  }
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.15); }
+  45% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(16); }
 }
 
 @keyframes waterPhotoReveal {
-  0% {
-    clip-path: circle(0% at 50% 48%);
-    transform: scale(1.12);
-    filter: contrast(1.06) saturate(0.98) brightness(0.92);
-  }
-  22% {
-    clip-path: circle(13% at 50% 48%);
-    transform: scale(1.07);
-    filter: contrast(1.1) saturate(1.02) brightness(1.05);
-  }
-  58% {
-    clip-path: circle(68% at 50% 48%);
-    transform: scale(1.02);
-    filter: contrast(1.05) saturate(0.98) brightness(1.01);
-  }
-  100% {
-    clip-path: circle(155% at 50% 48%);
-    transform: scale(1);
-    filter: contrast(1.04) saturate(0.96) brightness(1);
-  }
+  0% { clip-path: circle(0% at 50% 48%); transform: scale(1.12); filter: contrast(1.06) saturate(0.98) brightness(0.92); }
+  22% { clip-path: circle(13% at 50% 48%); transform: scale(1.07); filter: contrast(1.1) saturate(1.02) brightness(1.05); }
+  58% { clip-path: circle(68% at 50% 48%); transform: scale(1.02); filter: contrast(1.05) saturate(0.98) brightness(1.01); }
+  100% { clip-path: circle(155% at 50% 48%); transform: scale(1); filter: contrast(1.04) saturate(0.96) brightness(1); }
 }
 
 /* Apparition séquentielle des écritures après l'animation de la goutte */
 @keyframes textStaggerReveal {
-  0% {
-    opacity: 0;
-    transform: translateY(14px);
-    filter: blur(3px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
+  0% { opacity: 0; transform: translateY(14px); filter: blur(3px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 .hero-badge,
@@ -395,24 +382,14 @@ nav {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-visual::before,
-  .hero-visual::after {
-    display: none;
-  }
-  .hero-visual img {
-    clip-path: none;
-    transform: none;
-    filter: contrast(1.04) saturate(0.96);
-    animation: none;
-  }
-  .hero-badge,
-  .hero h1,
-  .hero p,
-  .hero-actions,
-  .hero-caption {
+  .hero-visual::after { display: none; }
+  .hero-visual img { clip-path: none; transform: none; filter: contrast(1.04) saturate(0.96); animation: none; }
+  .hero-badge, .hero h1, .hero p, .hero-actions, .hero-caption, .reveal-on-scroll {
     opacity: 1;
     transform: none;
     filter: none;
     animation: none;
+    transition: none;
   }
 }
 
@@ -519,7 +496,7 @@ section {
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.06);
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .gallery-item:hover {
@@ -571,7 +548,7 @@ section {
   display: none;
 }
 
-/* Stats */
+/* Stats / Comp Card allégée */
 .stats-section {
   background: var(--bg-card);
   border-top: 1px solid var(--border);
@@ -621,9 +598,18 @@ section {
   gap: 1.75rem;
 }
 
+.stats-grid:not(.is-expanded) .stat-extra {
+  display: none;
+}
+
 .stat-box {
   border-left: 1px solid var(--border);
   padding-left: 1.1rem;
+  transition: border-color 0.25s ease;
+}
+
+.stat-box:hover {
+  border-left-color: var(--accent);
 }
 
 .stat-label {
@@ -639,6 +625,28 @@ section {
   font-size: 1.9rem;
   line-height: 1.15;
   color: var(--text);
+}
+
+.stats-more-wrap {
+  margin-top: 2rem;
+}
+
+.stats-more-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.7rem 1.35rem;
+  min-height: 42px;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.stats-more-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Contact */
@@ -796,16 +804,18 @@ footer {
   text-transform: uppercase;
 }
 
-/* Lightbox */
+/* Lightbox éditoriale avec légende & compteur */
 .lightbox {
   position: fixed;
   inset: 0;
   background: rgba(5, 5, 5, 0.96);
   z-index: 100;
   display: none;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+  gap: 0.9rem;
   touch-action: pan-y;
 }
 
@@ -814,11 +824,32 @@ footer {
 }
 
 .lightbox img {
-  max-height: 85vh;
+  max-height: 78vh;
   max-width: 92vw;
   object-fit: contain;
   border: 1px solid var(--border);
   user-select: none;
+}
+
+.lightbox-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.lightbox-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--text);
+}
+
+.lightbox-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .lightbox-close {
@@ -896,7 +927,7 @@ footer {
   }
 }
 
-/* Mobile téléphone : mosaïque 2 colonnes asymétrique + aperçu compact + micro-interactions */
+/* Mobile téléphone : mosaïque 2 colonnes asymétrique + aperçu compact */
 @media (max-width: 600px) {
   nav {
     padding: 0.95rem 4.5%;
@@ -990,7 +1021,6 @@ footer {
     font-size: 0.96rem;
   }
 
-  /* Aperçu compact sur mobile par défaut (8 premiers visuels visibles) */
   .gallery-grid:not(.is-expanded) .gallery-item.mobile-overflow {
     display: none !important;
   }
@@ -1027,6 +1057,12 @@ footer {
   }
   .stat-value {
     font-size: 1.55rem;
+  }
+  .stats-more-wrap {
+    margin-top: 1.4rem;
+  }
+  .stats-more-btn {
+    width: 100%;
   }
   .whatsapp-btn,
   form .btn-primary {
