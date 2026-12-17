@@ -132,13 +132,12 @@
           <a class="whatsapp-btn" id="wa-link" href="https://wa.me/2290146059240?text=Bonjour%20Th%C3%A9o%20Tok%2C%20je%20vous%20contacte%20suite%20%C3%A0%20la%20visite%20de%20votre%20portfolio%20pour%20un%20projet." target="_blank">
             Contacter sur WhatsApp
           </a>
-          <a class="email-btn" href="mailto:theodoretokpanou@gmail.com?subject=Demande%20de%20Booking%20%E2%80%94%20Th%C3%A9o%20Tok">
-            Envoyer un email
-          </a>
         </div>
-        <p class="contact-email-note">
-          Email direct : <a href="mailto:theodoretokpanou@gmail.com">theodoretokpanou@gmail.com</a>
-        </p>
+        <div class="contact-email-box">
+          <span>Email :</span>
+          <a href="mailto:theodoretokpanou@gmail.com">theodoretokpanou@gmail.com</a>
+          <button type="button" class="copy-email-btn" id="copy-email-btn">Copier</button>
+        </div>
       </div>
       <form id="booking-form">
         <input type="text" id="booking-name" placeholder="Votre nom / Marque / Agence" required />
@@ -151,6 +150,7 @@
         </select>
         <textarea id="booking-message" rows="4" placeholder="Décrivez brièvement le projet, les dates et le lieu..."></textarea>
         <button type="submit" class="btn-primary">Envoyer par email</button>
+        <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -264,8 +264,24 @@
       statValues.forEach(el => el.textContent = el.dataset.us);
     });
 
+    // Copier l'adresse email de Théo Tok
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', async () => {
+        const emailText = 'theodoretokpanou@gmail.com';
+        try {
+          await navigator.clipboard.writeText(emailText);
+          copyEmailBtn.textContent = 'Copié';
+          setTimeout(() => { copyEmailBtn.textContent = 'Copier'; }, 1800);
+        } catch {
+          copyEmailBtn.textContent = emailText;
+        }
+      });
+    }
+
     // Email booking submission
     const bookingForm = document.getElementById('booking-form');
+    const formFeedback = document.getElementById('form-feedback');
     if (bookingForm) {
       bookingForm.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -283,6 +299,9 @@
           `Détails du projet :\n${details || 'Non précisés'}`
         );
 
+        if (formFeedback) {
+          formFeedback.textContent = "Ouverture de votre messagerie vers theodoretokpanou@gmail.com...";
+        }
         window.location.href = `mailto:theodoretokpanou@gmail.com?subject=${sujet}&body=${corps}`;
       });
     }

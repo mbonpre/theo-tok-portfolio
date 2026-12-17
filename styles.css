@@ -655,35 +655,17 @@ section {
   filter: brightness(1.04);
 }
 
-.email-btn {
-  display: inline-flex;
+.contact-email-box {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text);
-  padding: 0.95rem 1.8rem;
-  text-decoration: none;
-  font-size: 0.78rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
-}
-
-.email-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.contact-email-note {
-  margin-top: 1.25rem;
-  margin-bottom: 0 !important;
-  font-size: 0.85rem !important;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.contact-email-note a {
+.contact-email-box a {
   color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid rgba(212, 175, 55, 0.35);
@@ -691,9 +673,32 @@ section {
   transition: border-color 0.25s ease, color 0.25s ease;
 }
 
-.contact-email-note a:hover {
+.contact-email-box a:hover {
   color: var(--text);
   border-color: var(--text);
+}
+
+.copy-email-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 0.32rem 0.7rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.copy-email-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.form-feedback {
+  font-size: 0.82rem;
+  color: var(--accent);
+  min-height: 1.2rem;
 }
 
 form {
