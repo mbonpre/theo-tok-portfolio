@@ -56,10 +56,10 @@
         <h1><span>Théo</span><span>Tok</span></h1>
         <p>Mode, art vivant et créateurs locaux : du lookbook à la campagne, du studio à la rue.</p>
         <div class="hero-comp-strip" aria-label="Repères comp card">
+          <span>Taille <strong class="unit-val" data-cm="175" data-kind="height">1,75 m</strong></span>
           <span>Épaule <strong class="unit-val" data-cm="19">19 cm</strong></span>
           <span>Poitrine <strong class="unit-val" data-cm="36">36 cm</strong></span>
           <span>Tour de taille <strong class="unit-val" data-cm="29">29 cm</strong></span>
-          <span>Base <strong>Bénin / Intl.</strong></span>
         </div>
         <div class="hero-actions">
           <a href="#portfolio" class="btn-primary">Consulter le book</a>
@@ -128,16 +128,14 @@
         </figure>
 
         <div class="stats-grid" id="stats-grid">
+          <div class="stat-row"><span class="stat-idx"></span><span class="stat-label">Taille</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="175" data-kind="height">1,75 m</span></div>
           <div class="stat-row"><span class="stat-idx">1</span><span class="stat-label">Épaule</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="19">19 cm</span></div>
           <div class="stat-row"><span class="stat-idx">2</span><span class="stat-label">Poitrine</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="36">36 cm</span></div>
           <div class="stat-row"><span class="stat-idx">3</span><span class="stat-label">Tour de taille</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="29">29 cm</span></div>
           <div class="stat-row"><span class="stat-idx">4</span><span class="stat-label">Bassin</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="36">36 cm</span></div>
           <div class="stat-row"><span class="stat-idx"></span><span class="stat-label">Tour de bras</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="16">16 cm</span></div>
-          <div class="stat-row"><span class="stat-idx"></span><span class="stat-label">Longueur pantalon</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="40">40 cm</span></div>
 
-          <!-- Hauteur : à ajouter ici quand Théo l'aura donnée, par exemple en cm (180) :
-          <div class="stat-row"><span class="stat-idx"></span><span class="stat-label">Hauteur</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="180">180 cm</span></div> -->
-
+          <div class="stat-row stat-extra"><span class="stat-idx"></span><span class="stat-label">Longueur pantalon</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="40">40 cm</span></div>
           <div class="stat-row stat-extra"><span class="stat-idx"></span><span class="stat-label">Tour de col</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="16">16 cm</span></div>
           <div class="stat-row stat-extra"><span class="stat-idx"></span><span class="stat-label">Corsage</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="23-31">23–31 cm</span></div>
           <div class="stat-row stat-extra"><span class="stat-idx"></span><span class="stat-label">Poignet</span><span class="stat-dots" aria-hidden="true"></span><span class="stat-value unit-val" data-cm="9">9 cm</span></div>
@@ -149,7 +147,7 @@
       </div>
 
       <div class="stats-more-wrap">
-        <button type="button" class="stats-more-btn" id="stats-more-btn" aria-expanded="false" aria-controls="stats-grid">Voir toutes les mesures (13)</button>
+        <button type="button" class="stats-more-btn" id="stats-more-btn" aria-expanded="false" aria-controls="stats-grid">Voir toutes les mesures (14)</button>
       </div>
     </section>
 
@@ -495,12 +493,16 @@
 
     /* ---------- Comp Card ---------- */
     const unitVals = $$('.unit-val');
-    function fmt(raw, unit) {
+    function fmt(raw, unit, kind) {
+      if (kind === 'height') {                              // la taille : 1,75 m ou 5′9″
+        if (unit === 'in') { const t = Math.round(Number(raw) / 2.54); return `${Math.floor(t / 12)}′${t % 12}″`; }
+        return `${(Number(raw) / 100).toFixed(2).replace('.', ',')} m`;
+      }
       const out = raw.split('-').map(Number).map(n => unit === 'in' ? (n / 2.54).toFixed(1).replace(/\.0$/, '') : String(n)).join('–');
       return unit === 'in' ? `${out}"` : `${out} cm`;
     }
     function setUnit(unit) {
-      unitVals.forEach(el => { el.textContent = fmt(el.dataset.cm, unit); });
+      unitVals.forEach(el => { el.textContent = fmt(el.dataset.cm, unit, el.dataset.kind); });
       $('#btn-cm').classList.toggle('active', unit === 'cm');
       $('#btn-us').classList.toggle('active', unit === 'in');
       $('#btn-cm').setAttribute('aria-pressed', String(unit === 'cm'));
@@ -513,7 +515,7 @@
     const statsMoreBtn = $('#stats-more-btn');
     statsMoreBtn.addEventListener('click', () => {
       const open = statsGrid.classList.toggle('is-expanded');
-      statsMoreBtn.textContent = open ? 'Réduire les mesures' : 'Voir toutes les mesures (13)';
+      statsMoreBtn.textContent = open ? 'Réduire les mesures' : 'Voir toutes les mesures (14)';
       statsMoreBtn.setAttribute('aria-expanded', String(open));
     });
 
