@@ -2,212 +2,112 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0C0C0B" />
+  <meta name="color-scheme" content="dark" />
   <title>Espace Théo Tok — Ajout & Classement Auto</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230C0C0B'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23C2B28F'%3ET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="config.js" defer></script>
   <style>
-    
-:root {
-  --bg: #0A0A0A;
-  --bg-card: #121212;
-  --bg-elevated: #171717;
-  --text: #F5F2EB;
-  --text-muted: #9A968C;
-  --accent: #D4AF37;
-  --border: rgba(245, 242, 235, 0.12);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: 'Inter', sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-h1, h2, h3, .serif {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-}
-/* Style éditorial uniforme appliqué automatiquement aux photos de la galerie */
-.editorial-photo {
-  width: 100%;
-  display: block;
-  filter: contrast(1.04) saturate(0.96);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
-}
+    :root {
+      --bg: #0C0C0B; --bg-card: #141413; --bg-elevated: #1A1917;
+      --text: #F4F1EA; --text-muted: #9D998F; --accent: #C2B28F; --danger: #D98C7E;
+      --border: rgba(244, 241, 234, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; }
+    h2 em { font-style: italic; color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    [hidden] { display: none !important; }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.4rem 5%;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-    .logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
-    }
-    .container {
-      max-width: 980px;
-      margin: 3rem auto;
-      padding: 0 5%;
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 2rem;
-      margin-bottom: 2rem;
-    }
+    .editorial-photo { width: 100%; display: block; filter: contrast(1.04) saturate(0.92); }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.2rem 5%; border-bottom: 1px solid var(--border); background: var(--bg-card); }
+    .logo { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.35rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--text); text-decoration: none; }
+    .topbar-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .container { max-width: 980px; margin: 2.5rem auto; padding: 0 5%; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); padding: 2rem; margin-bottom: 2rem; }
     .card h2 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .muted { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.5rem; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      align-items: start;
-    }
-    label {
-      display: block;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 0.5rem;
-      margin-top: 1rem;
-    }
-    input, select {
-      width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 0.85rem 1rem;
-      font-size: 0.9rem;
-      outline: none;
-    }
+    .muted { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+
+    label { display: block; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); margin: 1rem 0 0.5rem; }
+    input, select { width: 100%; min-height: 46px; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text); padding: 0.8rem 1rem; font-family: inherit; font-size: 16px; outline: none; border-radius: 0; }
+    input[type="file"] { padding: 0.6rem 0.8rem; font-size: 0.85rem; }
     input:focus, select:focus { border-color: var(--accent); }
-    .btn {
-      background: var(--text);
-      color: var(--bg);
-      border: none;
-      padding: 0.9rem 1.6rem;
-      font-size: 0.76rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 1.2rem;
-      transition: all 0.25s;
-    }
+
+    .btn { background: var(--text); color: var(--bg); border: none; min-height: 48px; padding: 0.9rem 1.6rem; font: inherit; font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; cursor: pointer; margin-top: 1.2rem; transition: background 0.25s; }
     .btn:hover { background: var(--accent); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.65rem 1.1rem;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .preview-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      position: relative;
-    }
-    .algo-badge {
-      display: inline-block;
-      margin-top: 0.8rem;
-      padding: 0.45rem 0.8rem;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-    }
-    .status-msg {
-      margin-top: 1rem;
-      font-size: 0.88rem;
-      color: var(--accent);
-    }
-    .photo-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-    .photo-thumb {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      padding: 0.5rem;
-    }
-    .photo-thumb img {
-      height: 180px;
-      object-fit: cover;
-      object-position: center 20%;
-    }
-    .photo-thumb p {
-      font-size: 0.8rem;
-      margin-top: 0.5rem;
-    }
-    .photo-thumb small {
-      color: var(--accent);
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-    }
+    .btn:disabled { opacity: 0.55; cursor: progress; }
+    .btn-outline { display: inline-flex; align-items: center; min-height: 44px; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.6rem 1.1rem; font: inherit; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: all 0.25s; }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .preview-box { background: var(--bg-elevated); border: 1px solid var(--border); overflow: hidden; }
+    .algo-badge { display: block; margin-top: 0.8rem; padding: 0.5rem 0.8rem; border: 1px solid var(--accent); color: var(--accent); font-size: 0.75rem; letter-spacing: 0.04em; }
+    .status-msg { margin-top: 1rem; font-size: 0.88rem; color: var(--accent); min-height: 1.3rem; }
+    .status-msg.is-error { color: var(--danger); }
+
+    .photo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+    .photo-thumb { border: 1px solid var(--border); background: var(--bg-elevated); padding: 0.5rem; display: flex; flex-direction: column; }
+    .photo-thumb img { height: 180px; object-fit: cover; object-position: center 20%; }
+    .photo-thumb p { font-size: 0.82rem; margin-top: 0.5rem; word-break: break-word; }
+    .photo-thumb small { color: var(--accent); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em; }
+    .photo-thumb .btn-outline { margin-top: 0.6rem; justify-content: center; font-size: 0.66rem; }
+    .photo-thumb .btn-outline.is-armed { border-color: var(--danger); color: var(--danger); }
+
     @media (max-width: 780px) {
       .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 1.25rem; }
+      .btn { width: 100%; }
     }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
   <div class="topbar">
     <a href="index.html" class="logo">Théo Tok — Studio</a>
-    <div style="display:flex; gap:1rem; align-items:center;">
-      <a href="index.html" class="btn-outline" style="text-decoration:none;">Voir le site public</a>
-      <button id="logout-btn" class="btn-outline" style="display:none;">Déconnexion</button>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn-outline">Voir le site public</a>
+      <button type="button" id="logout-btn" class="btn-outline" hidden>Déconnexion</button>
     </div>
   </div>
 
-  <div class="container">
+  <main class="container">
     <!-- Connexion -->
-    <div class="card" id="auth-card">
-      <h2>Connexion <em>Théo Tok</em></h2>
-      <p class="muted">Connecte-toi avec ton compte Supabase pour ajouter de nouvelles photos avec classement automatique et style éditorial.</p>
+    <section class="card" id="auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title">Connexion <em>Théo Tok</em></h2>
+      <p class="muted">Connecte-toi avec ton compte pour ajouter de nouvelles photos avec classement automatique et style éditorial.</p>
       <form id="login-form">
-        <label>Email</label>
-        <input type="email" id="login-email" placeholder="theo@exemple.com" required />
-        <label>Mot de passe</label>
-        <input type="password" id="login-password" placeholder="••••••••" required />
-        <button type="submit" class="btn">Se connecter</button>
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" autocomplete="username" inputmode="email" required />
+        <label for="login-password">Mot de passe</label>
+        <input type="password" id="login-password" autocomplete="current-password" required />
+        <button type="submit" class="btn" id="login-btn">Se connecter</button>
       </form>
-      <div class="status-msg" id="auth-status"></div>
-    </div>
+      <div class="status-msg" id="auth-status" role="status" aria-live="polite"></div>
+    </section>
 
-    <!-- Upload & Algo Auto -->
-    <div class="card" id="upload-card" style="display:none;">
-      <h2>Ajouter une <em>Nouvelle Photo</em></h2>
-      <p class="muted">L'algorithme analyse la luminosité, le contraste et la richesse chromatique de l'image pour proposer la section la plus adaptée tout en appliquant le rendu éditorial.</p>
+    <!-- Upload & classement auto -->
+    <section class="card" id="upload-card" aria-labelledby="upload-title" hidden>
+      <h2 id="upload-title">Ajouter une <em>Nouvelle Photo</em></h2>
+      <p class="muted">L'algorithme analyse la luminosité, le contraste et la richesse chromatique de l'image pour proposer la section la plus adaptée. La photo est réduite automatiquement (2000 px max) avant l'envoi : idéal avec une connexion mobile.</p>
 
       <div class="grid-2">
         <div>
-          <label>Choisir une photo</label>
-          <input type="file" id="photo-file" accept="image/*" required />
+          <label for="photo-file">Choisir une photo</label>
+          <input type="file" id="photo-file" accept="image/jpeg,image/png,image/webp" />
 
-          <label>Titre de la photo (modifiable)</label>
-          <input type="text" id="photo-title" placeholder="Ex. : Lumière du Nord" required />
+          <label for="photo-title">Titre de la photo (modifiable)</label>
+          <input type="text" id="photo-title" placeholder="Ex. : Lumière du Nord" maxlength="120" />
 
-          <label>Section calculée automatiquement (modifiable)</label>
+          <label for="photo-category">Section calculée automatiquement (modifiable)</label>
           <select id="photo-category">
             <option value="art">Art & Création</option>
             <option value="editorial">Éditorial & Mode</option>
@@ -217,210 +117,213 @@ h1, h2, h3, .serif {
           <div class="algo-badge" id="algo-explanation">En attente d'une image...</div>
 
           <button id="publish-btn" class="btn" type="button">Publier sur le portfolio</button>
-          <div class="status-msg" id="upload-status"></div>
+          <div class="status-msg" id="upload-status" role="status" aria-live="polite"></div>
         </div>
 
         <div>
-          <label>Aperçu avec Style Éditorial Automatique</label>
+          <label>Aperçu avec style éditorial automatique</label>
           <div class="preview-box">
-            <img id="preview-img" class="editorial-photo" src="images/img_14.jpeg" alt="Aperçu" style="max-height:360px; object-fit:cover; object-position:center 20%;" />
+            <img id="preview-img" class="editorial-photo" src="images/img_14.jpeg" alt="Aperçu de la photo choisie" style="max-height:360px; object-fit:cover; object-position:center 20%;" />
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Photos publiées dynamiquement -->
-    <div class="card" id="manage-card" style="display:none;">
-      <h2>Photos ajoutées <em>en ligne</em></h2>
-      <p class="muted">Liste des photos ajoutées via cet espace.</p>
+    <!-- Photos publiées -->
+    <section class="card" id="manage-card" aria-labelledby="manage-title" hidden>
+      <h2 id="manage-title">Photos ajoutées <em>en ligne</em></h2>
+      <p class="muted" id="manage-count">Liste des photos ajoutées via cet espace.</p>
       <div class="photo-list" id="dynamic-list"></div>
-    </div>
-  </div>
+      <div class="status-msg" id="manage-status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
 
   <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    'use strict';
+    const $ = id => document.getElementById(id);
     const cfg = window.THEO_CONFIG || {};
-    const hasSupabase = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("TON-PROJET");
+    const LABELS = { art: 'Art & Création', editorial: 'Éditorial & Mode', commercial: 'Commercial & Pub' };
+    const hasSupabase = !!(cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes('TON-PROJET') && window.supabase && window.supabase.createClient);
     const sb = hasSupabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY) : null;
 
-    const authCard = document.getElementById('auth-card');
-    const uploadCard = document.getElementById('upload-card');
-    const manageCard = document.getElementById('manage-card');
-    const logoutBtn = document.getElementById('logout-btn');
-    const authStatus = document.getElementById('auth-status');
+    const authCard = $('auth-card'), uploadCard = $('upload-card'), manageCard = $('manage-card');
+    const logoutBtn = $('logout-btn'), authStatus = $('auth-status');
+    const fileInput = $('photo-file'), previewImg = $('preview-img');
+    const categorySelect = $('photo-category'), titleInput = $('photo-title'), algoBadge = $('algo-explanation');
+    const publishBtn = $('publish-btn'), uploadStatus = $('upload-status');
 
-    // Algorithme d'analyse visuelle côté navigateur (0 €)
+    function say(el, msg, isError) { el.textContent = msg; el.classList.toggle('is-error', !!isError); }
+
+    /* ---------- Algorithme d'analyse visuelle (navigateur, 0 €) ---------- */
     function analyzeImageAndSuggestCategory(imgEl) {
       const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = 64;
-      canvas.height = 64;
+      canvas.width = 64; canvas.height = 64;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
       ctx.drawImage(imgEl, 0, 0, 64, 64);
       const data = ctx.getImageData(0, 0, 64, 64).data;
-
-      let totalLum = 0;
-      let totalSat = 0;
-      let highContrastPixels = 0;
-
+      let totalLum = 0, totalSat = 0, extreme = 0;
       for (let i = 0; i < data.length; i += 4) {
-        const r = data[i] / 255;
-        const g = data[i + 1] / 255;
-        const b = data[i + 2] / 255;
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
+        const r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
         const lum = (max + min) / 2;
-        const sat = max === min ? 0 : (max - min) / (1 - Math.abs(2 * lum - 1));
-        totalLum += lum;
-        totalSat += sat;
-        if (lum < 0.2 || lum > 0.82) highContrastPixels++;
+        const den = 1 - Math.abs(2 * lum - 1);
+        const sat = max === min || den === 0 ? 0 : (max - min) / den;
+        totalLum += lum; totalSat += sat;
+        if (lum < 0.2 || lum > 0.82) extreme++;
       }
-
-      const count = data.length / 4;
-      const avgLum = totalLum / count;
-      const avgSat = totalSat / count;
-      const extremeRatio = highContrastPixels / count;
-
-      let category = 'editorial';
-      let reason = '';
-
-      if (extremeRatio > 0.32 || avgLum < 0.34) {
-        category = 'art';
-        reason = `Algo : fort contraste / ambiance dramatique détectée (${Math.round(extremeRatio*100)}% zones très sombres ou claires) → Art & Création`;
-      } else if (avgSat > 0.28 && avgLum >= 0.38) {
-        category = 'commercial';
-        reason = `Algo : palette vive et lumineuse (saturation ${Math.round(avgSat*100)}%) → Commercial & Pub`;
-      } else {
-        category = 'editorial';
-        reason = `Algo : équilibre tonal sobre et structuré → Éditorial & Mode`;
-      }
-
-      return { category, reason };
+      const n = data.length / 4;
+      const avgLum = totalLum / n, avgSat = totalSat / n, ratio = extreme / n;
+      if (ratio > 0.32 || avgLum < 0.34) return { category: 'art', reason: `Algo : fort contraste / ambiance dramatique détectée (${Math.round(ratio * 100)}% de zones très sombres ou claires) → Art & Création` };
+      if (avgSat > 0.28 && avgLum >= 0.38) return { category: 'commercial', reason: `Algo : palette vive et lumineuse (saturation ${Math.round(avgSat * 100)}%) → Commercial & Pub` };
+      return { category: 'editorial', reason: 'Algo : équilibre tonal sobre et structuré → Éditorial & Mode' };
     }
 
-    const fileInput = document.getElementById('photo-file');
-    const previewImg = document.getElementById('preview-img');
-    const categorySelect = document.getElementById('photo-category');
-    const titleInput = document.getElementById('photo-title');
-    const algoBadge = document.getElementById('algo-explanation');
-
+    let previewUrl = null;
     fileInput.addEventListener('change', () => {
       const file = fileInput.files[0];
       if (!file) return;
-      const url = URL.createObjectURL(file);
-      previewImg.src = url;
-      if (!titleInput.value) {
-        titleInput.value = file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
-      }
-      previewImg.onload = () => {
-        const res = analyzeImageAndSuggestCategory(previewImg);
-        categorySelect.value = res.category;
-        algoBadge.textContent = res.reason;
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(file);
+      if (!titleInput.value) titleInput.value = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').slice(0, 120);
+      previewImg.onload = () => {                       // défini AVANT src : pas de course
+        try {
+          const res = analyzeImageAndSuggestCategory(previewImg);
+          categorySelect.value = res.category;
+          algoBadge.textContent = res.reason;
+        } catch { algoBadge.textContent = 'Analyse indisponible pour cette image : choisis la section à la main.'; }
       };
+      previewImg.src = previewUrl;
     });
 
+    /* ---------- Session ---------- */
     async function refreshSession() {
       if (!sb) {
-        authStatus.textContent = "Configure d'abord tes clés Supabase & Cloudinary dans config.js pour activer la connexion réelle.";
-        // Permettre quand même de tester l'algorithme visuel en démo locale
-        uploadCard.style.display = 'block';
+        say(authStatus, "Clés Supabase absentes ou bibliothèque non chargée : vérifie config.js et ta connexion. Mode démo : seuls l'aperçu et le classement fonctionnent.", true);
+        uploadCard.hidden = false;
         return;
       }
       const { data: { session } } = await sb.auth.getSession();
-      if (session) {
-        authCard.style.display = 'none';
-        uploadCard.style.display = 'block';
-        manageCard.style.display = 'block';
-        logoutBtn.style.display = 'inline-block';
-        loadList();
-      } else {
-        authCard.style.display = 'block';
-        uploadCard.style.display = 'none';
-        manageCard.style.display = 'none';
-        logoutBtn.style.display = 'none';
-      }
+      const on = !!session;
+      authCard.hidden = on; uploadCard.hidden = !on; manageCard.hidden = !on; logoutBtn.hidden = !on;
+      if (on) loadList();
     }
+    if (sb) sb.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT' || event === 'TOKEN_REFRESHED') refreshSession(); });
 
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
+    $('login-form').addEventListener('submit', async e => {
       e.preventDefault();
       if (!sb) return;
-      authStatus.textContent = "Connexion en cours...";
-      const email = document.getElementById('login-email').value;
-      const password = document.getElementById('login-password').value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        authStatus.textContent = "Erreur : " + error.message;
-      } else {
-        refreshSession();
-      }
+      const btn = $('login-btn');
+      btn.disabled = true;
+      say(authStatus, 'Connexion en cours...');
+      const { error } = await sb.auth.signInWithPassword({ email: $('login-email').value.trim(), password: $('login-password').value });
+      btn.disabled = false;
+      if (error) say(authStatus, 'Erreur : ' + error.message, true);
+      else { say(authStatus, ''); $('login-password').value = ''; refreshSession(); }
     });
+    logoutBtn.addEventListener('click', async () => { if (sb) await sb.auth.signOut(); refreshSession(); });
 
-    logoutBtn.addEventListener('click', async () => {
-      if (sb) await sb.auth.signOut();
-      refreshSession();
-    });
-
-    async function uploadToCloudinary(file) {
-      if (!cfg.CLOUDINARY_CLOUD_NAME || cfg.CLOUDINARY_CLOUD_NAME.includes("TON_CLOUD_NAME")) {
-        throw new Error("Configure CLOUDINARY_CLOUD_NAME et CLOUDINARY_UPLOAD_PRESET dans config.js");
+    /* ---------- Préparation de l'image : réduction avant envoi ---------- */
+    async function prepareImage(file) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error('Format non pris en charge (JPEG, PNG ou WebP).');
+      if (file.size > 30 * 1024 * 1024) throw new Error('Image trop lourde (30 Mo max).');
+      try {
+        const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+        if (scale === 1 && file.size < 1.5 * 1024 * 1024) { bmp.close && bmp.close(); return file; }
+        const c = document.createElement('canvas');
+        c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(bmp, 0, 0, c.width, c.height);
+        bmp.close && bmp.close();
+        const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.86));
+        return blob && blob.size < file.size ? new File([blob], 'photo.jpg', { type: 'image/jpeg' }) : file;
+      } catch (err) {
+        if (err && /Format|lourde/.test(err.message)) throw err;
+        return file;                                     // navigateur sans createImageBitmap : on envoie l'original
       }
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", cfg.CLOUDINARY_UPLOAD_PRESET);
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${cfg.CLOUDINARY_CLOUD_NAME}/image/upload`, {
-        method: "POST",
-        body: formData
-      });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error?.message || "Erreur upload Cloudinary");
-      // Applique automatiquement f_auto,q_auto pour un chargement rapide et chic
-      return json.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
     }
 
-    document.getElementById('publish-btn').addEventListener('click', async () => {
-      const statusEl = document.getElementById('upload-status');
+    async function uploadToCloudinary(file) {
+      if (!cfg.CLOUDINARY_CLOUD_NAME || cfg.CLOUDINARY_CLOUD_NAME.includes('TON_CLOUD_NAME')) throw new Error('Configure CLOUDINARY_CLOUD_NAME et CLOUDINARY_UPLOAD_PRESET dans config.js');
+      const fd = new FormData();
+      fd.append('file', file);
+      fd.append('upload_preset', cfg.CLOUDINARY_UPLOAD_PRESET);
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${cfg.CLOUDINARY_CLOUD_NAME}/image/upload`, { method: 'POST', body: fd });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error((json.error && json.error.message) || 'Erreur upload Cloudinary');
+      return json.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
+    }
+
+    publishBtn.addEventListener('click', async () => {
       const file = fileInput.files[0];
       const title = titleInput.value.trim();
       const category = categorySelect.value;
+      if (!file || !title) return say(uploadStatus, 'Sélectionne une photo et renseigne un titre.', true);
+      if (!sb) return say(uploadStatus, 'Aperçu et classement calculés ! Vérifie config.js (Supabase & Cloudinary) pour publier en ligne.');
 
-      if (!file || !title) {
-        statusEl.textContent = "Sélectionne une photo et renseigne un titre.";
-        return;
-      }
-      if (!sb) {
-        statusEl.textContent = "Aperçu et classement calculés ! Ajoute tes clés Supabase & Cloudinary dans config.js pour publier en ligne.";
-        return;
-      }
-
+      publishBtn.disabled = true;
       try {
-        statusEl.textContent = "Envoi vers Cloudinary & optimisation automatique...";
-        const imageUrl = await uploadToCloudinary(file);
-        statusEl.textContent = "Enregistrement dans le portfolio...";
-        const { error } = await sb.from('portfolio_photos').insert([
-          { title, category, image_url: imageUrl }
-        ]);
+        say(uploadStatus, 'Optimisation de la photo...');
+        const ready = await prepareImage(file);
+        say(uploadStatus, 'Envoi vers Cloudinary...');
+        const imageUrl = await uploadToCloudinary(ready);
+        say(uploadStatus, 'Enregistrement dans le portfolio...');
+        const { error } = await sb.from('portfolio_photos').insert([{ title, category, image_url: imageUrl }]);
         if (error) throw error;
-        statusEl.textContent = "Photo publiée avec succès sur le portfolio !";
-        fileInput.value = "";
-        titleInput.value = "";
+        say(uploadStatus, 'Photo publiée avec succès sur le portfolio !');
+        fileInput.value = ''; titleInput.value = '';
+        algoBadge.textContent = "En attente d'une image...";
         loadList();
       } catch (err) {
-        statusEl.textContent = "Erreur : " + err.message;
+        say(uploadStatus, 'Erreur : ' + (err.message || err), true);
+      } finally {
+        publishBtn.disabled = false;
       }
     });
 
+    /* ---------- Liste + suppression (sans innerHTML : titres sûrs) ---------- */
     async function loadList() {
       if (!sb) return;
-      const listEl = document.getElementById('dynamic-list');
-      const { data } = await sb.from('portfolio_photos').select('*').order('created_at', { ascending: false });
-      listEl.innerHTML = "";
-      (data || []).forEach(p => {
+      const listEl = $('dynamic-list');
+      const { data, error } = await sb.from('portfolio_photos').select('id,title,category,image_url').order('created_at', { ascending: false });
+      if (error) return say($('manage-status'), 'Impossible de charger la liste : ' + error.message, true);
+      listEl.replaceChildren();
+      const rows = data || [];
+      $('manage-count').textContent = rows.length ? `${rows.length} photo${rows.length > 1 ? 's' : ''} en ligne via cet espace.` : "Aucune photo ajoutée pour l'instant.";
+      rows.forEach(p => {
         const item = document.createElement('div');
         item.className = 'photo-thumb';
-        item.innerHTML = `<img class="editorial-photo" src="${p.image_url}" alt="${p.title}"><p>${p.title}</p><small>${p.category}</small>`;
+        const img = new Image();
+        img.className = 'editorial-photo'; img.loading = 'lazy'; img.alt = p.title; img.src = p.image_url;
+        const t = document.createElement('p'); t.textContent = p.title;
+        const c = document.createElement('small'); c.textContent = LABELS[p.category] || p.category;
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'btn-outline'; del.textContent = 'Supprimer';
+        let armed = null;
+        del.addEventListener('click', async () => {
+          if (!armed) {                                  // premier clic : demande de confirmation
+            del.textContent = 'Confirmer ?'; del.classList.add('is-armed');
+            armed = setTimeout(() => { armed = null; del.textContent = 'Supprimer'; del.classList.remove('is-armed'); }, 3500);
+            return;
+          }
+          clearTimeout(armed); del.disabled = true;
+          const { data: gone, error: delErr } = await sb.from('portfolio_photos').delete().eq('id', p.id).select('id');
+          if (delErr || !gone || !gone.length) {
+            del.disabled = false; armed = null; del.textContent = 'Supprimer'; del.classList.remove('is-armed');
+            return say($('manage-status'), delErr ? 'Erreur : ' + delErr.message : "Suppression refusée : vérifie les droits (RLS) dans supabase_schema.sql.", true);
+          }
+          say($('manage-status'), 'Photo retirée du portfolio (le fichier reste dans ta médiathèque Cloudinary).');
+          loadList();
+        });
+        item.append(img, t, c, del);
         listEl.appendChild(item);
       });
     }
 
     refreshSession();
+  });
   </script>
 </body>
 </html>

@@ -1,21 +1,42 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>THÉO TOK — Mannequin & Modèle • Book Officiel</title>
   <meta name="description" content="Book mannequin de Théo Tok, modèle basé à Parakou (Nord-Bénin). Éditorial, mode, création visuelle et campagnes commerciales." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0C0C0B" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://theo-tok-portfolio.netlify.app/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230C0C0B'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' text-anchor='middle' fill='%23C2B28F'%3ET%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Théo Tok — Mannequin & Modèle • Book Officiel" />
+  <meta property="og:description" content="Book, comp card et booking. Éditorial, mode, création visuelle et campagnes commerciales — Parakou, Bénin." />
+  <meta property="og:url" content="https://theo-tok-portfolio.netlify.app/" />
+  <meta property="og:image" content="https://theo-tok-portfolio.netlify.app/images/img_14.jpeg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1440" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Théo Tok","jobTitle":"Mannequin & modèle artistique","url":"https://theo-tok-portfolio.netlify.app/","image":"https://theo-tok-portfolio.netlify.app/images/img_14.jpeg","email":"theodoretokpanou@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Parakou","addressCountry":"BJ"}}
+  </script>
+
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preload" as="image" href="images/img_14.jpeg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
 </head>
 <body>
+  <a href="#portfolio" class="skip-link">Aller au book</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <nav id="site-nav">
+  <nav id="site-nav" aria-label="Navigation principale">
     <a href="#" class="logo">Théo Tok</a>
     <div class="nav-right">
       <ul class="nav-links">
@@ -28,420 +49,504 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="hero-content">
-      <div class="hero-role">Mannequin & Modèle • Book</div>
-      <h1>Théo Tok<span>Éditorial • Mode • Casting</span></h1>
-      <p>Modèle basé à Parakou (Nord-Bénin). Travail de posture, silhouette et présence caméra pour marques, créateurs et productions.</p>
-      <div class="hero-comp-strip" aria-label="Repères comp card">
-        <span>Épaule <strong>19 cm</strong></span>
-        <span>Poitrine <strong>36 cm</strong></span>
-        <span>Taille <strong>29 cm</strong></span>
-        <span>Base <strong>Bénin / Intl.</strong></span>
-      </div>
-      <div class="hero-actions">
-        <a href="#portfolio" class="btn-primary">Consulter le book</a>
-        <a href="#booking" class="btn-secondary">Demander un booking</a>
-      </div>
-    </div>
-    <div class="hero-visual" title="Cliquer pour rejouer l'animation">
-      <img src="images/img_14.jpeg" alt="Théo Tok — Portrait mannequin en costume métallique" />
-      <div class="hero-caption">Look 01 • Silhouette & Costume</div>
-    </div>
-  </header>
-
-  <section id="portfolio" class="reveal-on-scroll">
-    <div class="section-header">
-      <div>
-        <h2>Book <em>Mannequin</em></h2>
-        <div class="editorial-kicker">Planche sélection • Direction artistique</div>
-      </div>
-      <p class="section-sub">Séries classées par registre : création visuelle, mode éditoriale et campagnes commerciales.</p>
-    </div>
-
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">Tout</button>
-      <button class="filter-btn" data-filter="art">Art & Création</button>
-      <button class="filter-btn" data-filter="editorial">Éditorial & Mode</button>
-      <button class="filter-btn" data-filter="commercial">Commercial & Pub</button>
-    </div>
-
-    <div class="gallery-grid" id="gallery">
-      <!-- ART & CREATION -->
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_14.jpeg" loading="lazy" alt="Sculpture Métallique"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Sculpture Métallique</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_10.jpeg" loading="lazy" alt="Corps Sacré — Profil"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Corps Sacré — Profil</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_11.jpeg" loading="lazy" alt="Corps Sacré — Face"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Corps Sacré — Face</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_06.jpeg" loading="lazy" alt="Élévation Dorée"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Élévation Dorée</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_02.jpeg" loading="lazy" alt="Immersion I"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Immersion I</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_17.jpeg" loading="lazy" alt="Immersion II — Ciel"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Immersion II — Ciel</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_19.jpeg" loading="lazy" alt="Immersion III"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Immersion III</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_04.jpeg" loading="lazy" alt="Clair-Obscur Royal"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Clair-Obscur Royal</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_08.jpeg" loading="lazy" alt="Gravité & Lin"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Gravité & Lin</span></div></div>
-      <div class="gallery-item" data-cat="art"><img class="editorial-photo" src="images/img_23.jpeg" loading="lazy" alt="Racines"><div class="gallery-overlay"><span class="gallery-tag">Art & Création</span><span class="gallery-title">Racines</span></div></div>
-
-      <!-- EDITORIAL & MODE -->
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_01.jpeg" loading="lazy" alt="Regard Jaune I"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Regard Jaune I</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_03.jpeg" loading="lazy" alt="Regard Jaune II"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Regard Jaune II</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_21.jpeg" loading="lazy" alt="Layering Studio"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Layering Studio</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_09.jpeg" loading="lazy" alt="Silhouette Texturée"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Silhouette Texturée</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_24.jpeg" loading="lazy" alt="Tailoring Brut I"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Tailoring Brut I</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_16.jpeg" loading="lazy" alt="Tailoring Brut II"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Tailoring Brut II</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_15.jpeg" loading="lazy" alt="Noir Absolu"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Noir Absolu</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_07.jpeg" loading="lazy" alt="Architecture I"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Architecture I</span></div></div>
-      <div class="gallery-item" data-cat="editorial"><img class="editorial-photo" src="images/img_18.jpeg" loading="lazy" alt="Architecture II"><div class="gallery-overlay"><span class="gallery-tag">Éditorial & Mode</span><span class="gallery-title">Architecture II</span></div></div>
-
-      <!-- COMMERCIAL & PUB -->
-      <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_26.jpeg" loading="lazy" alt="Denim Upcyclé I"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Denim Upcyclé I</span></div></div>
-      <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_25.jpeg" loading="lazy" alt="Denim Upcyclé II"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Denim Upcyclé II</span></div></div>
-      <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_05.jpeg" loading="lazy" alt="Marché & Tradition I"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Marché & Tradition I</span></div></div>
-      <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_13.jpeg" loading="lazy" alt="Marché & Tradition II"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Marché & Tradition II</span></div></div>
-      <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_12.jpeg" loading="lazy" alt="Graphisme Urbain"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Graphisme Urbain</span></div></div>
-      <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_20.jpeg" loading="lazy" alt="Tropical Acoustic"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Tropical Acoustic</span></div></div>
-      <div class="gallery-item" data-cat="commercial"><img class="editorial-photo" src="images/img_22.jpeg" loading="lazy" alt="Allure de Rue"><div class="gallery-overlay"><span class="gallery-tag">Commercial & Pub</span><span class="gallery-title">Allure de Rue</span></div></div>
-    </div>
-
-    <div class="mobile-book-toggle-wrap" id="mobile-book-toggle-wrap">
-      <button type="button" class="mobile-book-toggle-btn" id="mobile-book-toggle">Voir tout le book</button>
-    </div>
-  </section>
-
-  <section id="mensurations" class="stats-section reveal-on-scroll">
-    <div class="stats-header">
-      <div><h2>Comp <em>Card</em></h2></div>
-      <div class="unit-toggle">
-        <button id="btn-cm" class="active">CM</button>
-        <button id="btn-us">IN</button>
-      </div>
-    </div>
-
-    <div class="stats-grid" id="stats-grid">
-      <div class="stat-box"><div class="stat-label">Épaule</div><div class="stat-value" data-cm="19 cm" data-us="7.5&quot;">19 cm</div></div>
-      <div class="stat-box"><div class="stat-label">Poitrine</div><div class="stat-value" data-cm="36 cm" data-us="14.2&quot;">36 cm</div></div>
-      <div class="stat-box"><div class="stat-label">Bassin</div><div class="stat-value" data-cm="36 cm" data-us="14.2&quot;">36 cm</div></div>
-      <div class="stat-box"><div class="stat-label">Ceinture</div><div class="stat-value" data-cm="29 cm" data-us="11.4&quot;">29 cm</div></div>
-      <div class="stat-box"><div class="stat-label">Tour de bras</div><div class="stat-value" data-cm="16 cm" data-us="6.3&quot;">16 cm</div></div>
-      <div class="stat-box"><div class="stat-label">Longueur pantalon</div><div class="stat-value" data-cm="40 cm" data-us="15.7&quot;">40 cm</div></div>
-
-      <div class="stat-box stat-extra"><div class="stat-label">Tour de col</div><div class="stat-value" data-cm="16 cm" data-us="6.3&quot;">16 cm</div></div>
-      <div class="stat-box stat-extra"><div class="stat-label">Corsage</div><div class="stat-value" data-cm="23–31 cm" data-us="9.1–12.2&quot;">23–31 cm</div></div>
-      <div class="stat-box stat-extra"><div class="stat-label">Poignet</div><div class="stat-value" data-cm="9 cm" data-us="3.5&quot;">9 cm</div></div>
-      <div class="stat-box stat-extra"><div class="stat-label">Manche courte</div><div class="stat-value" data-cm="10 cm" data-us="3.9&quot;">10 cm</div></div>
-      <div class="stat-box stat-extra"><div class="stat-label">Manche longue</div><div class="stat-value" data-cm="23.5 cm" data-us="9.3&quot;">23.5 cm</div></div>
-      <div class="stat-box stat-extra"><div class="stat-label">Longueur short</div><div class="stat-value" data-cm="21 cm" data-us="8.3&quot;">21 cm</div></div>
-      <div class="stat-box stat-extra"><div class="stat-label">Cheville</div><div class="stat-value" data-cm="13.5–22 cm" data-us="5.3–8.7&quot;">13.5–22 cm</div></div>
-    </div>
-
-    <div class="stats-more-wrap">
-      <button type="button" class="stats-more-btn" id="stats-more-btn">Voir toutes les mesures (13)</button>
-    </div>
-  </section>
-
-  <section id="booking" class="reveal-on-scroll">
-    <div class="section-header">
-      <h2>Booking & <em>Contact</em></h2>
-      <p class="section-sub">Basé à Parakou (Nord-Bénin). Disponible pour Cotonou, Afrique de l'Ouest et international.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-info">
-        <h3>Collaborons sur votre prochain projet.</h3>
-        <p>Campagnes publicitaires, lookbooks de créateurs, performances artistiques, clips ou shootings commerciaux.</p>
-        <div class="contact-actions">
-          <a class="whatsapp-btn" id="wa-link" href="https://wa.me/2290146059240?text=Bonjour%20Th%C3%A9o%20Tok%2C%20je%20vous%20contacte%20suite%20%C3%A0%20la%20visite%20de%20votre%20portfolio%20pour%20un%20projet." target="_blank">
-            Contacter sur WhatsApp
-          </a>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-role">Mannequin & Modèle • Book</div>
+        <h1>Théo Tok<span>Éditorial • Mode • Casting</span></h1>
+        <p>Modèle basé à Parakou (Nord-Bénin). Travail de posture, silhouette et présence caméra pour marques, créateurs et productions.</p>
+        <div class="hero-comp-strip" aria-label="Repères comp card">
+          <span>Épaule <strong class="unit-val" data-cm="19">19 cm</strong></span>
+          <span>Poitrine <strong class="unit-val" data-cm="36">36 cm</strong></span>
+          <span>Taille <strong class="unit-val" data-cm="29">29 cm</strong></span>
+          <span>Base <strong>Bénin / Intl.</strong></span>
         </div>
-        <div class="contact-email-box">
-          <span>Email :</span>
-          <a href="mailto:theodoretokpanou@gmail.com">theodoretokpanou@gmail.com</a>
-          <button type="button" class="copy-email-btn" id="copy-email-btn">Copier</button>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn-primary">Consulter le book</a>
+          <a href="#booking" class="btn-secondary">Demander un booking</a>
         </div>
       </div>
-      <form id="booking-form">
-        <input type="text" id="booking-name" placeholder="Votre nom / Marque / Agence" required />
-        <input type="email" id="booking-email" placeholder="Votre email professionnel" required />
-        <select id="booking-type">
-          <option value="Campagne Publicitaire / Commercial">Type de projet : Campagne Publicitaire / Commercial</option>
-          <option value="Art & Création Moderne / Éditorial">Art & Création Moderne / Éditorial</option>
-          <option value="Défilé / Lookbook">Défilé / Lookbook</option>
-          <option value="Autre collaboration">Autre collaboration</option>
-        </select>
-        <textarea id="booking-message" rows="4" placeholder="Décrivez brièvement le projet, les dates et le lieu..."></textarea>
-        <button type="submit" class="btn-primary">Envoyer par email</button>
-        <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+      <div class="hero-visual" id="hero-visual" role="button" tabindex="0" aria-label="Rejouer l'animation d'entrée" title="Cliquer pour rejouer l'animation">
+        <img src="images/img_14.jpeg" width="1080" height="1440" fetchpriority="high" decoding="async" alt="Théo Tok — Portrait mannequin en costume métallique" />
+        <div class="hero-caption">Look 01 • Silhouette & Costume</div>
+      </div>
+    </section>
 
-  <footer>
-    © 2026 Théo Tok — Book Mannequin • Nord-Bénin
-  </footer>
+    <section id="portfolio" class="reveal-on-scroll">
+      <div class="section-header">
+        <div>
+          <h2>Book <em>Mannequin</em></h2>
+          <div class="editorial-kicker">Planche sélection • Direction artistique</div>
+        </div>
+        <p class="section-sub">Séries classées par registre : création visuelle, mode éditoriale et campagnes commerciales.</p>
+      </div>
 
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie plein écran">
-    <button class="lightbox-close" id="lb-close" aria-label="Fermer">&times;</button>
-    <button class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Photo précédente">&#8249;</button>
-    <img id="lb-img" src="" alt="Agrandissement" />
-    <div class="lightbox-meta">
+      <div class="filter-bar" role="group" aria-label="Filtrer le book">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tout</button>
+        <button type="button" class="filter-btn" data-filter="art" aria-pressed="false">Art & Création</button>
+        <button type="button" class="filter-btn" data-filter="editorial" aria-pressed="false">Éditorial & Mode</button>
+        <button type="button" class="filter-btn" data-filter="commercial" aria-pressed="false">Commercial & Pub</button>
+      </div>
+
+      <div class="gallery-grid" id="gallery" aria-live="polite"></div>
+
+      <div class="mobile-book-toggle-wrap" id="mobile-book-toggle-wrap" hidden>
+        <button type="button" class="mobile-book-toggle-btn" id="mobile-book-toggle" aria-expanded="false" aria-controls="gallery">Voir tout le book</button>
+      </div>
+    </section>
+
+    <section id="mensurations" class="stats-section reveal-on-scroll">
+      <div class="stats-header">
+        <h2>Comp <em>Card</em></h2>
+        <div class="unit-toggle" role="group" aria-label="Unité de mesure">
+          <button type="button" id="btn-cm" class="active" aria-pressed="true">CM</button>
+          <button type="button" id="btn-us" aria-pressed="false">IN</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-box"><div class="stat-label">Épaule</div><div class="stat-value unit-val" data-cm="19">19 cm</div></div>
+        <div class="stat-box"><div class="stat-label">Poitrine</div><div class="stat-value unit-val" data-cm="36">36 cm</div></div>
+        <div class="stat-box"><div class="stat-label">Bassin</div><div class="stat-value unit-val" data-cm="36">36 cm</div></div>
+        <div class="stat-box"><div class="stat-label">Ceinture</div><div class="stat-value unit-val" data-cm="29">29 cm</div></div>
+        <div class="stat-box"><div class="stat-label">Tour de bras</div><div class="stat-value unit-val" data-cm="16">16 cm</div></div>
+        <div class="stat-box"><div class="stat-label">Longueur pantalon</div><div class="stat-value unit-val" data-cm="40">40 cm</div></div>
+
+        <div class="stat-box stat-extra"><div class="stat-label">Tour de col</div><div class="stat-value unit-val" data-cm="16">16 cm</div></div>
+        <div class="stat-box stat-extra"><div class="stat-label">Corsage</div><div class="stat-value unit-val" data-cm="23-31">23–31 cm</div></div>
+        <div class="stat-box stat-extra"><div class="stat-label">Poignet</div><div class="stat-value unit-val" data-cm="9">9 cm</div></div>
+        <div class="stat-box stat-extra"><div class="stat-label">Manche courte</div><div class="stat-value unit-val" data-cm="10">10 cm</div></div>
+        <div class="stat-box stat-extra"><div class="stat-label">Manche longue</div><div class="stat-value unit-val" data-cm="23.5">23.5 cm</div></div>
+        <div class="stat-box stat-extra"><div class="stat-label">Longueur short</div><div class="stat-value unit-val" data-cm="21">21 cm</div></div>
+        <div class="stat-box stat-extra"><div class="stat-label">Cheville</div><div class="stat-value unit-val" data-cm="13.5-22">13.5–22 cm</div></div>
+      </div>
+
+      <div class="stats-more-wrap">
+        <button type="button" class="stats-more-btn" id="stats-more-btn" aria-expanded="false" aria-controls="stats-grid">Voir toutes les mesures (13)</button>
+      </div>
+    </section>
+
+    <section id="booking" class="reveal-on-scroll">
+      <div class="section-header">
+        <h2>Booking & <em>Contact</em></h2>
+        <p class="section-sub">Basé à Parakou (Nord-Bénin). Disponible pour Cotonou, Afrique de l'Ouest et international.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Collaborons sur votre prochain projet.</h3>
+          <p>Campagnes publicitaires, lookbooks de créateurs, performances artistiques, clips ou shootings commerciaux.</p>
+          <div class="contact-actions">
+            <a class="whatsapp-btn" id="wa-link" href="https://wa.me/2290146059240?text=Bonjour%20Th%C3%A9o%20Tok%2C%20je%20vous%20contacte%20suite%20%C3%A0%20la%20visite%20de%20votre%20portfolio%20pour%20un%20projet." target="_blank" rel="noopener noreferrer">Contacter sur WhatsApp</a>
+          </div>
+          <div class="contact-email-box">
+            <span>Email :</span>
+            <a href="mailto:theodoretokpanou@gmail.com">theodoretokpanou@gmail.com</a>
+            <button type="button" class="copy-email-btn" id="copy-email-btn">Copier</button>
+          </div>
+        </div>
+
+        <form id="booking-form" novalidate>
+          <div>
+            <label class="sr-only" for="booking-name">Votre nom, marque ou agence</label>
+            <input type="text" id="booking-name" name="name" placeholder="Votre nom / Marque / Agence" autocomplete="organization" maxlength="120" required />
+          </div>
+          <div>
+            <label class="sr-only" for="booking-email">Votre email professionnel</label>
+            <input type="email" id="booking-email" name="email" placeholder="Votre email professionnel" autocomplete="email" inputmode="email" maxlength="160" required />
+          </div>
+          <div>
+            <label class="field-label" for="booking-type">Type de projet</label>
+            <select id="booking-type" name="type">
+              <option value="Campagne Publicitaire / Commercial">Campagne Publicitaire / Commercial</option>
+              <option value="Art & Création Moderne / Éditorial">Art & Création Moderne / Éditorial</option>
+              <option value="Défilé / Lookbook">Défilé / Lookbook</option>
+              <option value="Autre collaboration">Autre collaboration</option>
+            </select>
+          </div>
+          <div>
+            <label class="sr-only" for="booking-message">Détails du projet</label>
+            <textarea id="booking-message" name="message" rows="4" maxlength="1500" placeholder="Décrivez brièvement le projet, les dates et le lieu..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Envoyer par email</button>
+          <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Théo Tok — Book Mannequin • Nord-Bénin</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galerie plein écran" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lb-close" aria-label="Fermer">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lb-prev" aria-label="Photo précédente">&#8249;</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-meta" aria-live="polite">
       <div class="lightbox-caption" id="lb-caption"></div>
       <div class="lightbox-sub" id="lb-sub"></div>
     </div>
-    <button class="lightbox-nav lightbox-next" id="lb-next" aria-label="Photo suivante">&#8250;</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lb-next" aria-label="Photo suivante">&#8250;</button>
   </div>
 
   <script>
-    const categoryLabels = {
-      art: "Art & Création",
-      editorial: "Éditorial & Mode",
-      commercial: "Commercial & Pub"
-    };
+  (() => {
+    'use strict';
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const CFG = window.THEO_CONFIG || {};
+    const EMAIL = 'theodoretokpanou@gmail.com';
+    const MOBILE_PREVIEW_LIMIT = 8;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const LABELS = { art: 'Art & Création', editorial: 'Éditorial & Mode', commercial: 'Commercial & Pub' };
 
-    const progressEl = document.getElementById('scroll-progress');
-    const siteNav = document.getElementById('site-nav');
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (progressEl && docHeight > 0) {
-        progressEl.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
-      }
-      if (siteNav) {
-        siteNav.classList.toggle('is-scrolled', scrollTop > 40);
-      }
-    }, { passive: true });
+    /* [fichier, titre, catégorie, largeur, hauteur] — l'ordre = l'ordre d'affichage */
+    const STATIC_PHOTOS = [
+      ['img_14', 'Sculpture Métallique', 'art', 1080, 1440], ['img_10', 'Corps Sacré — Profil', 'art', 1066, 1599],
+      ['img_11', 'Corps Sacré — Face', 'art', 1080, 1440], ['img_06', 'Élévation Dorée', 'art', 1080, 1080],
+      ['img_02', 'Immersion I', 'art', 1080, 1440], ['img_17', 'Immersion II — Ciel', 'art', 1080, 1440],
+      ['img_19', 'Immersion III', 'art', 784, 1095], ['img_04', 'Clair-Obscur Royal', 'art', 1070, 1070],
+      ['img_08', 'Gravité & Lin', 'art', 719, 824], ['img_23', 'Racines', 'art', 900, 1350],
+      ['img_01', 'Regard Jaune I', 'editorial', 1062, 1600], ['img_03', 'Regard Jaune II', 'editorial', 1066, 1599],
+      ['img_21', 'Layering Studio', 'editorial', 1065, 1599], ['img_09', 'Silhouette Texturée', 'editorial', 1070, 1428],
+      ['img_24', 'Tailoring Brut I', 'editorial', 900, 1350], ['img_16', 'Tailoring Brut II', 'editorial', 1080, 1440],
+      ['img_15', 'Noir Absolu', 'editorial', 1080, 1440], ['img_07', 'Architecture I', 'editorial', 1080, 1440],
+      ['img_18', 'Architecture II', 'editorial', 1066, 1599], ['img_26', 'Denim Upcyclé I', 'commercial', 1080, 1440],
+      ['img_25', 'Denim Upcyclé II', 'commercial', 1080, 1440], ['img_05', 'Marché & Tradition I', 'commercial', 1066, 1600],
+      ['img_13', 'Marché & Tradition II', 'commercial', 1080, 1440], ['img_12', 'Graphisme Urbain', 'commercial', 900, 1350],
+      ['img_20', 'Tropical Acoustic', 'commercial', 1066, 1599], ['img_22', 'Allure de Rue', 'commercial', 1010, 1599]
+    ].map(([f, title, cat, w, h]) => ({ src: `images/${f}.jpeg`, full: `images/${f}.jpeg`, title, cat, w, h }));
 
-    const revealEls = document.querySelectorAll('.reveal-on-scroll');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealEls.forEach(el => observer.observe(el));
+    /* ---------- Barre de progression + nav ---------- */
+    const progressEl = $('#scroll-progress');
+    const siteNav = $('#site-nav');
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progressEl.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+        siteNav.classList.toggle('is-scrolled', window.scrollY > 40);
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- Révélation douce au scroll ---------- */
+    const revealEls = $$('.reveal-on-scroll');
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+      revealEls.forEach(el => io.observe(el));
     } else {
       revealEls.forEach(el => el.classList.add('is-visible'));
     }
 
-    const MOBILE_PREVIEW_LIMIT = 8;
-    const galleryEl = document.getElementById('gallery');
-    const toggleBtn = document.getElementById('mobile-book-toggle');
-    const toggleWrap = document.getElementById('mobile-book-toggle-wrap');
+    /* ---------- Galerie ---------- */
+    const galleryEl = $('#gallery');
+    const toggleWrap = $('#mobile-book-toggle-wrap');
+    const toggleBtn = $('#mobile-book-toggle');
+    let entries = [];            // [{ el, p }]
+    let filter = 'all';
+    let swapTimer = null;
 
-    function syncMobilePreview() {
-      const items = Array.from(document.querySelectorAll('.gallery-item'));
-      const visibleItems = items.filter(item => item.style.display !== 'none');
-      const isExpanded = galleryEl.classList.contains('is-expanded');
+    function cld(url, w) {      // miniatures Cloudinary légères pour la mosaïque
+      if (!/^https:\/\/res\.cloudinary\.com\//.test(url)) return url;
+      const t = `c_limit,w_${w}`;
+      return url.includes('/upload/f_auto,q_auto/')
+        ? url.replace('/upload/f_auto,q_auto/', `/upload/f_auto,q_auto,${t}/`)
+        : url.replace('/upload/', `/upload/${t}/`);
+    }
 
-      items.forEach(item => item.classList.remove('mobile-overflow'));
+    function buildItem(p) {
+      const el = document.createElement('div');
+      el.className = 'gallery-item';
+      el.dataset.cat = p.cat;
+      el.setAttribute('role', 'button');
+      el.tabIndex = 0;
+      el.setAttribute('aria-label', `Agrandir : ${p.title}`);
 
-      if (visibleItems.length > MOBILE_PREVIEW_LIMIT) {
-        visibleItems.slice(MOBILE_PREVIEW_LIMIT).forEach(item => {
-          item.classList.add('mobile-overflow');
-        });
-        if (toggleWrap) toggleWrap.style.display = '';
-        if (toggleBtn) {
-          toggleBtn.textContent = isExpanded
-            ? 'Réduire la sélection'
-            : `Voir tout le book (${visibleItems.length} visuels)`;
-        }
-      } else if (toggleWrap) {
-        toggleWrap.style.display = 'none';
+      const img = new Image();
+      img.className = 'editorial-photo';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.alt = p.title;
+      if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+      else {
+        el.classList.add('is-pending');
+        const done = () => el.classList.remove('is-pending');
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
       }
+      img.src = p.src;
+
+      const ov = document.createElement('div');
+      ov.className = 'gallery-overlay';
+      const tag = document.createElement('span');
+      tag.className = 'gallery-tag';
+      tag.textContent = LABELS[p.cat] || 'Portfolio';
+      const title = document.createElement('span');
+      title.className = 'gallery-title';
+      title.textContent = p.title;
+      ov.append(tag, title);
+      el.append(img, ov);
+      return { el, p };
     }
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        const expanded = galleryEl.classList.toggle('is-expanded');
-        syncMobilePreview();
-        if (!expanded) {
-          document.getElementById('portfolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+    function matches(entry) { return filter === 'all' || entry.p.cat === filter; }
+
+    function applyLayout() {
+      const vis = entries.filter(matches);
+      entries.forEach(e => { e.el.hidden = !matches(e); });
+      vis.forEach((e, i) => {
+        e.el.classList.toggle('is-tall', i % 3 === 2);                       // rythme de hauteurs sur les visuels visibles
+        e.el.classList.toggle('mobile-overflow', i >= MOBILE_PREVIEW_LIMIT); // aperçu resserré mobile
       });
+      const expanded = galleryEl.classList.contains('is-expanded');
+      toggleWrap.hidden = vis.length <= MOBILE_PREVIEW_LIMIT;
+      toggleBtn.textContent = expanded ? 'Réduire la sélection' : `Voir tout le book (${vis.length} visuels)`;
+      toggleBtn.setAttribute('aria-expanded', String(expanded));
     }
 
-    function createGalleryItem(photo) {
-      const div = document.createElement('div');
-      div.className = 'gallery-item';
-      div.dataset.cat = photo.category || 'editorial';
-      div.innerHTML = `
-        <img class="editorial-photo" src="${photo.image_url}" loading="lazy" alt="${photo.title}" />
-        <div class="gallery-overlay">
-          <span class="gallery-tag">${categoryLabels[photo.category] || 'Portfolio'}</span>
-          <span class="gallery-title">${photo.title}</span>
-        </div>
-      `;
-      return div;
+    function setFilter(next) {
+      if (next === filter) return;
+      filter = next;
+      $$('.filter-btn').forEach(b => {
+        const on = b.dataset.filter === next;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      clearTimeout(swapTimer);
+      if (reduceMotion) { applyLayout(); return; }
+      galleryEl.style.minHeight = `${galleryEl.offsetHeight}px`;   // évite le saut de page pendant le fondu
+      galleryEl.classList.add('is-swapping');
+      swapTimer = setTimeout(() => {
+        applyLayout();
+        galleryEl.classList.remove('is-swapping');
+        setTimeout(() => { galleryEl.style.minHeight = ''; }, 320);
+      }, 170);
     }
 
-    function bindLightbox() {
-      const lightbox = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lb-img');
-      const lbCaption = document.getElementById('lb-caption');
-      const lbSub = document.getElementById('lb-sub');
-      const imgElements = Array.from(document.querySelectorAll('.gallery-item img'));
-      let currentIdx = 0;
+    $$('.filter-btn').forEach(b => b.addEventListener('click', () => setFilter(b.dataset.filter)));
 
-      function openLb(idx) {
-        currentIdx = idx;
-        const img = imgElements[idx];
-        const card = img.parentElement;
-        const cat = card.dataset.cat;
-        lbImg.src = img.src;
-        lbImg.alt = img.alt;
-        if (lbCaption) lbCaption.textContent = img.alt || '';
-        if (lbSub) lbSub.textContent = `${categoryLabels[cat] || 'Portfolio'} • ${idx + 1} / ${imgElements.length}`;
-        lightbox.classList.add('open');
+    toggleBtn.addEventListener('click', () => {
+      const expanded = galleryEl.classList.toggle('is-expanded');
+      applyLayout();
+      if (!expanded) $('#portfolio').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    function mount(list, prepend) {
+      const built = list.map(buildItem);
+      const frag = document.createDocumentFragment();
+      built.forEach(b => frag.appendChild(b.el));
+      if (prepend) { galleryEl.prepend(frag); entries = built.concat(entries); }
+      else { galleryEl.appendChild(frag); entries = entries.concat(built); }
+      applyLayout();
+    }
+
+    galleryEl.addEventListener('click', e => {
+      const el = e.target.closest('.gallery-item');
+      if (el) openLb(el);
+    });
+    galleryEl.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const el = e.target.closest('.gallery-item');
+      if (el) { e.preventDefault(); openLb(el); }
+    });
+
+    /* ---------- Lightbox éditoriale ---------- */
+    const lb = $('#lightbox'), lbImg = $('#lb-img'), lbCap = $('#lb-caption'), lbSub = $('#lb-sub'), lbClose = $('#lb-close');
+    let lbList = [], lbIdx = 0, lbOpener = null, lbPushed = false;
+
+    function lbPreload(i) {
+      if (!lbList.length) return;
+      const p = lbList[(i + lbList.length) % lbList.length];
+      new Image().src = p.full;
+    }
+    function lbShow(i) {
+      lbIdx = (i + lbList.length) % lbList.length;
+      const p = lbList[lbIdx];
+      lbImg.classList.add('is-loading');
+      lbImg.src = p.full;
+      lbImg.alt = p.title;
+      lbCap.textContent = p.title;
+      lbSub.textContent = `${LABELS[p.cat] || 'Portfolio'} • ${lbIdx + 1} / ${lbList.length}`;
+      lbPreload(lbIdx + 1);
+      lbPreload(lbIdx - 1);
+    }
+    ['load', 'error'].forEach(ev => lbImg.addEventListener(ev, () => lbImg.classList.remove('is-loading')));
+
+    function openLb(el) {
+      const vis = entries.filter(matches);   // la navigation suit le filtre actif
+      lbList = vis.map(e => ({ ...e.p, full: cld(e.p.full, 1800) }));
+      const idx = vis.findIndex(e => e.el === el);
+      if (idx < 0) return;
+      lbOpener = el;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lb-open');
+      lbShow(idx);
+      lbClose.focus({ preventScroll: true });
+      if (!lbPushed) { history.pushState({ lb: 1 }, ''); lbPushed = true; }   // le bouton « Retour » du téléphone ferme la lightbox
+    }
+    function closeLb(fromPop) {
+      if (!lb.classList.contains('open')) return;
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lb-open');
+      if (lbOpener) lbOpener.focus({ preventScroll: true });
+      if (lbPushed) { lbPushed = false; if (!fromPop) history.back(); }
+    }
+    window.addEventListener('popstate', () => { lbPushed = false; closeLb(true); });
+
+    lbClose.addEventListener('click', () => closeLb());
+    $('#lb-prev').addEventListener('click', () => lbShow(lbIdx - 1));
+    $('#lb-next').addEventListener('click', () => lbShow(lbIdx + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') lbShow(lbIdx - 1);
+      else if (e.key === 'ArrowRight') lbShow(lbIdx + 1);
+      else if (e.key === 'Tab') {
+        const f = $$('button', lb);
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
+    });
 
-      imgElements.forEach((img, idx) => {
-        img.parentElement.onclick = () => openLb(idx);
-      });
-      document.getElementById('lb-close').onclick = () => lightbox.classList.remove('open');
-      document.getElementById('lb-prev').onclick = () => openLb((currentIdx - 1 + imgElements.length) % imgElements.length);
-      document.getElementById('lb-next').onclick = () => openLb((currentIdx + 1) % imgElements.length);
-      lightbox.onclick = e => { if (e.target === lightbox) lightbox.classList.remove('open'); };
-      document.onkeydown = e => {
-        if (!lightbox.classList.contains('open')) return;
-        if (e.key === 'Escape') lightbox.classList.remove('open');
-        if (e.key === 'ArrowLeft') openLb((currentIdx - 1 + imgElements.length) % imgElements.length);
-        if (e.key === 'ArrowRight') openLb((currentIdx + 1) % imgElements.length);
-      };
+    let tx = 0, ty = 0;
+    lb.addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      const dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) lbShow(lbIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
 
-      let touchStartX = 0;
-      lightbox.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].clientX;
-      }, { passive: true });
-
-      lightbox.addEventListener('touchend', (e) => {
-        const touchEndX = e.changedTouches[0].clientX;
-        const deltaX = touchEndX - touchStartX;
-        if (Math.abs(deltaX) > 45) {
-          if (deltaX < 0) {
-            openLb((currentIdx + 1) % imgElements.length);
-          } else {
-            openLb((currentIdx - 1 + imgElements.length) % imgElements.length);
-          }
-        }
-      }, { passive: true });
-    }
-
-    function bindFilters() {
-      const filterBtns = document.querySelectorAll('.filter-btn');
-      filterBtns.forEach(btn => {
-        btn.onclick = () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const filter = btn.dataset.filter;
-          document.querySelectorAll('.gallery-item').forEach(item => {
-            item.style.display = (filter === 'all' || item.dataset.cat === filter) ? 'block' : 'none';
-          });
-          syncMobilePreview();
-        };
+    /* ---------- Photos dynamiques (Supabase → portfolio_photos) ---------- */
+    function loadScript(src) {
+      return new Promise((ok, ko) => {
+        const s = document.createElement('script');
+        s.src = src; s.async = true; s.onload = ok; s.onerror = ko;
+        document.head.appendChild(s);
       });
     }
-
     async function loadDynamicPhotos() {
-      const cfg = window.THEO_CONFIG || {};
-      if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.includes("TON-PROJET")) return;
+      if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY || CFG.SUPABASE_URL.includes('TON-PROJET')) return;
       try {
-        const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-        const { data, error } = await sb
-          .from('portfolio_photos')
-          .select('*')
-          .order('created_at', { ascending: false });
+        // chargé après le premier affichage : le book statique n'attend jamais le réseau
+        await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+        const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+        const { data, error } = await sb.from('portfolio_photos')
+          .select('title,category,image_url,created_at')
+          .order('created_at', { ascending: false })
+          .limit(200);
         if (error) throw error;
-        if (data && data.length > 0) {
-          data.slice().reverse().forEach(photo => {
-            galleryEl.prepend(createGalleryItem(photo));
-          });
-          bindLightbox();
-          bindFilters();
-          syncMobilePreview();
-        }
+        const fresh = (data || [])
+          .filter(r => r && typeof r.image_url === 'string' && /^https:\/\//.test(r.image_url))
+          .map(r => ({
+            src: cld(r.image_url, 900),
+            full: r.image_url,
+            title: String(r.title || 'Sans titre'),
+            cat: LABELS[r.category] ? r.category : 'editorial'
+          }));
+        if (fresh.length) mount(fresh, true);   // les plus récentes en tête
       } catch (err) {
-        console.warn("Chargement de la collection :", err.message);
+        console.warn('Chargement des photos en ligne :', err && err.message ? err.message : err);
       }
     }
 
-    const btnCm = document.getElementById('btn-cm');
-    const btnUs = document.getElementById('btn-us');
-    const statValues = document.querySelectorAll('.stat-value[data-cm]');
-    btnCm.addEventListener('click', () => {
-      btnCm.classList.add('active'); btnUs.classList.remove('active');
-      statValues.forEach(el => el.textContent = el.dataset.cm);
-    });
-    btnUs.addEventListener('click', () => {
-      btnUs.classList.add('active'); btnCm.classList.remove('active');
-      statValues.forEach(el => el.textContent = el.dataset.us);
-    });
-
-    const statsGrid = document.getElementById('stats-grid');
-    const statsMoreBtn = document.getElementById('stats-more-btn');
-    if (statsGrid && statsMoreBtn) {
-      statsMoreBtn.addEventListener('click', () => {
-        const expanded = statsGrid.classList.toggle('is-expanded');
-        statsMoreBtn.textContent = expanded
-          ? 'Réduire les mesures'
-          : 'Voir toutes les mesures (13)';
-      });
+    /* ---------- Comp Card ---------- */
+    const unitVals = $$('.unit-val');
+    function fmt(raw, unit) {
+      const out = raw.split('-').map(Number).map(n => unit === 'in' ? (n / 2.54).toFixed(1).replace(/\.0$/, '') : String(n)).join('–');
+      return unit === 'in' ? `${out}"` : `${out} cm`;
     }
+    function setUnit(unit) {
+      unitVals.forEach(el => { el.textContent = fmt(el.dataset.cm, unit); });
+      $('#btn-cm').classList.toggle('active', unit === 'cm');
+      $('#btn-us').classList.toggle('active', unit === 'in');
+      $('#btn-cm').setAttribute('aria-pressed', String(unit === 'cm'));
+      $('#btn-us').setAttribute('aria-pressed', String(unit === 'in'));
+    }
+    $('#btn-cm').addEventListener('click', () => setUnit('cm'));
+    $('#btn-us').addEventListener('click', () => setUnit('in'));
 
-    const copyEmailBtn = document.getElementById('copy-email-btn');
-    if (copyEmailBtn) {
-      copyEmailBtn.addEventListener('click', async () => {
-        const emailText = 'theodoretokpanou@gmail.com';
+    const statsGrid = $('#stats-grid');
+    const statsMoreBtn = $('#stats-more-btn');
+    statsMoreBtn.addEventListener('click', () => {
+      const open = statsGrid.classList.toggle('is-expanded');
+      statsMoreBtn.textContent = open ? 'Réduire les mesures' : 'Voir toutes les mesures (13)';
+      statsMoreBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    /* ---------- Contact ---------- */
+    const copyBtn = $('#copy-email-btn');
+    copyBtn.addEventListener('click', async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(EMAIL); ok = true; }
+      catch {
         try {
-          await navigator.clipboard.writeText(emailText);
-          copyEmailBtn.textContent = 'Copié';
-          setTimeout(() => { copyEmailBtn.textContent = 'Copier'; }, 1800);
-        } catch {
-          copyEmailBtn.textContent = emailText;
-        }
-      });
+          const t = document.createElement('textarea');
+          t.value = EMAIL; t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          ok = document.execCommand('copy'); t.remove();
+        } catch { ok = false; }
+      }
+      copyBtn.textContent = ok ? 'Copié' : EMAIL;
+      setTimeout(() => { copyBtn.textContent = 'Copier'; }, 2200);
+    });
+
+    if (CFG.WHATSAPP_NUMBER) {
+      const wa = $('#wa-link');
+      wa.href = `https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent('Bonjour Théo Tok, je vous contacte suite à la visite de votre portfolio pour un projet.')}`;
     }
 
-    const bookingForm = document.getElementById('booking-form');
-    const formFeedback = document.getElementById('form-feedback');
-    if (bookingForm) {
-      bookingForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nom = document.getElementById('booking-name').value.trim();
-        const emailClient = document.getElementById('booking-email').value.trim();
-        const typeProjet = document.getElementById('booking-type').value;
-        const details = document.getElementById('booking-message').value.trim();
+    const form = $('#booking-form');
+    const feedback = $('#form-feedback');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const nameEl = $('#booking-name'), mailEl = $('#booking-email');
+      const nom = nameEl.value.trim();
+      const emailClient = mailEl.value.trim();
+      const type = $('#booking-type').value;
+      const details = $('#booking-message').value.trim();
 
-        const sujet = encodeURIComponent(`Booking / Collaboration — ${typeProjet} (${nom})`);
-        const corps = encodeURIComponent(
-          `Bonjour Théo Tok,\n\n` +
-          `Nom / Agence : ${nom}\n` +
-          `Email de contact : ${emailClient}\n` +
-          `Type de projet : ${typeProjet}\n\n` +
-          `Détails du projet :\n${details || 'Non précisés'}`
-        );
+      if (!nom) { feedback.textContent = 'Merci d’indiquer votre nom ou celui de votre marque.'; nameEl.focus(); return; }
+      if (!mailEl.checkValidity() || !emailClient) { feedback.textContent = 'Merci de saisir un email valide pour que Théo puisse vous répondre.'; mailEl.focus(); return; }
 
-        if (formFeedback) {
-          formFeedback.textContent = "Ouverture de votre messagerie vers theodoretokpanou@gmail.com...";
-        }
-        window.location.href = `mailto:theodoretokpanou@gmail.com?subject=${sujet}&body=${corps}`;
-      });
+      const subject = `Booking / Collaboration — ${type} (${nom})`;
+      const body = `Bonjour Théo Tok,\n\nNom / Agence : ${nom}\nEmail de contact : ${emailClient}\nType de projet : ${type}\n\nDétails du projet :\n${details || 'Non précisés'}`;
+
+      feedback.textContent = `Ouverture de votre messagerie vers ${EMAIL}… `;
+      const alt = document.createElement('a');
+      alt.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      alt.target = '_blank'; alt.rel = 'noopener noreferrer';
+      alt.textContent = 'Rien ne s’ouvre ? Utiliser Gmail';
+      feedback.appendChild(alt);
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    /* ---------- Hero : animation rejouable ---------- */
+    const hero = $('.hero');
+    const heroVisual = $('#hero-visual');
+    function replayHero() {
+      if (reduceMotion) return;
+      hero.classList.add('is-replaying');
+      void hero.offsetWidth;               // force le recalcul pour relancer les animations
+      hero.classList.remove('is-replaying');
     }
+    heroVisual.addEventListener('click', replayHero);
+    heroVisual.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); replayHero(); } });
 
-    const heroSection = document.querySelector('.hero');
-    const heroVisual = document.querySelector('.hero-visual');
-    if (heroSection && heroVisual) {
-      heroVisual.addEventListener('click', () => {
-        heroVisual.classList.add('is-replaying');
-        heroSection.classList.add('is-replaying-text');
-        void heroVisual.offsetWidth;
-        heroVisual.classList.remove('is-replaying');
-        heroSection.classList.remove('is-replaying-text');
-      });
-    }
-
-    bindFilters();
-    bindLightbox();
-    syncMobilePreview();
-    loadDynamicPhotos();
+    /* ---------- Init ---------- */
+    mount(STATIC_PHOTOS, false);
+    (window.requestIdleCallback || (cb => setTimeout(cb, 600)))(loadDynamicPhotos);
+  })();
   </script>
 </body>
 </html>
